@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode section {
+            background: #2a2a2a;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #2563eb;
+        }
+
+        body.dark-mode h2 {
+            color: #60a5fa;
+        }
+
+        .greeting {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 0.5rem;
+        }
+
+        body.dark-mode .greeting {
+            background: linear-gradient(135deg, #1e3a5f 0%, #1a3a52 100%);
+        }
+
+        .greeting h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        body.dark-mode input {
+            background: #3a3a3a;
+            color: white;
+            border-color: #4a4a4a;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        input.error {
+            border-color: #dc2626;
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .success-message {
+            color: #16a34a;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* Button Styles */
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #1a1a1a;
+            margin-right: 0.5rem;
+        }
+
+        body.dark-mode .btn-secondary {
+            background: #4a4a4a;
+            color: white;
+        }
+
+        /* Calculator Styles */
+        .calculator {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #1f2937;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .calc-display {
+            background: #111827;
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            text-align: right;
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            font-size: 1.125rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .calc-btn-number {
+            background: #4b5563;
+        }
+
+        .calc-btn-number:hover {
+            background: #5a6472;
+        }
+
+        .calc-btn-operator {
+            background: #ea580c;
+        }
+
+        .calc-btn-operator:hover {
+            background: #f97316;
+        }
+
+        .calc-btn-equals {
+            background: #16a34a;
+            grid-column: span 1;
+        }
+
+        .calc-btn-equals:hover {
+            background: #22c55e;
+        }
+
+        .calc-btn-clear {
+            background: #dc2626;
+            grid-column: span 2;
+        }
+
+        .calc-btn-clear:hover {
+            background: #ef4444;
+        }
+
+        /* Slider Styles */
+        .slider-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .slider {
+            position: relative;
+            background: #e5e7eb;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .slider {
+            background: #3a3a3a;
+        }
+
+        .slider img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .slider-btn-prev {
+            left: 1rem;
+        }
+
+        .slider-btn-next {
+            right: 1rem;
+        }
+
+        .slider-counter {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background: #d1d5db;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        body.dark-mode .dot {
+            background: #4a4a4a;
+        }
+
+        .dot.active {
+            background: #2563eb;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        body.dark-mode .feature-card {
+            border-color: #4a4a4a;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .feature-content {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 0.375rem;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        body.dark-mode .feature-content {
+            background: #3a3a3a;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counter-display {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 1rem 0;
+            color: #2563eb;
+        }
+
+        body.dark-mode .counter-display {
+            color: #60a5fa;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .button-group button {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        footer {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        body.dark-mode footer {
+            background: #1e40af;
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .greeting h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Interactive Website</h1>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Greeting Section -->
+        <section class="greeting">
+            <h2 id="greeting">Good Morning!</h2>
+            <p>Welcome to my  Interactive JavaScript Website. Explore all the features below!</p>
+        </section>
+
+        <!-- Form Validation Section -->
+        <section id="form-section">
+            <h2>Form Validation</h2>
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                    <div class="error-message" id="name-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com">
+                    <div class="error-message" id="email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="At least 6 characters">
+                    <div class="error-message" id="password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password">
+                    <div class="error-message" id="confirm-password-error"></div>
+                </div>
+
+                <button type="submit" class="btn-primary">Register</button>
+                <div class="success-message" id="success-message" style="display: none;">✓ Registration successful!</div>
+            </form>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator-section">
+            <h2>JavaScript Calculator</h2>
+            <div class="calculator">
+                <div class="calc-display" id="calc-display">0</div>
+                <div class="calc-buttons">
+                    <button class="calc-btn calc-btn-clear" onclick="clearCalc()">Clear</button>
+                    <button class="calc-btn calc-btn-operator" onclick="setOperation('/')" style="grid-column: span 1;">÷</button>
+                    <button class="calc-btn calc-btn-operator" onclick="setOperation('*')">×</button>
+                    
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(7)">7</button>
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(8)">8</button>
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(9)">9</button>
+                    <button class="calc-btn calc-btn-operator" onclick="setOperation('-')">−</button>
+                    
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(4)">4</button>
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(5)">5</button>
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(6)">6</button>
+                    <button class="calc-btn calc-btn-operator" onclick="setOperation('+')">+</button>
+                    
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(1)">1</button>
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(2)">2</button>
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(3)">3</button>
+                    <button class="calc-btn calc-btn-equals" onclick="calculate()" style="grid-row: span 2;">=</button>
+                    
+                    <button class="calc-btn calc-btn-number" onclick="addNumber(0)" style="grid-column: span 2;">0</button>
+                    <button class="calc-btn calc-btn-number" onclick="addDecimal()">.</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Slider Section -->
+        <section id="slider-section">
+            <h2>Image Slider</h2>
+            <div class="slider-container">
+                <div class="slider">
+                    <img id="slider-image" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Slide">
+                    <button class="slider-btn slider-btn-prev" onclick="prevImage()">❮</button>
+                    <button class="slider-btn slider-btn-next" onclick="nextImage()">❯</button>
+                    <div class="slider-counter"><span id="slide-counter">1</span> / 4</div>
+                </div>
+                <div class="slider-dots">
+                    <div class="dot active" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Features Section -->
+        <section id="features-section">
+            <h2>Interactive Features</h2>
+            <div class="features-grid">
+                <!-- Show/Hide Content -->
+                <div class="feature-card">
+                    <h3>Show/Hide Content</h3>
+                    <button class="btn-secondary" onclick="toggleContent()">Show Content</button>
+                    <div id="hidden-content" style="display: none;">
+                        <div class="feature-content">
+                            <p>This content appears and disappears when you click the button! This demonstrates dynamic content toggling using JavaScript.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Button Color -->
+                <div class="feature-card">
+                    <h3>Dynamic Button Color</h3>
+                    <button id="color-btn" class="btn-secondary" onclick="changeButtonColor()">Change Color</button>
+                    <p style="margin-top: 1rem; font-size: 0.875rem;">Click the button to change its color randomly!</p>
+                </div>
+
+                <!-- Pop-up Alert -->
+                <div class="feature-card">
+                    <h3>Pop-up Alert</h3>
+                    <button class="btn-secondary" onclick="showAlert()">Show Alert</button>
+                    <p style="margin-top: 1rem; font-size: 0.875rem;">Click to display a JavaScript alert message.</p>
+                </div>
+
+                <!-- Counter -->
+                <div class="feature-card">
+                    <h3>Counter</h3>
+                    <div class="counter-display" id="counter">0</div>
+                    <div class="button-group">
+                        <button class="btn-secondary" onclick="decreaseCounter()">Decrease</button>
+                        <button class="btn-secondary" onclick="resetCounter()">Reset</button>
+                        <button class="btn-secondary" onclick="increaseCounter()">Increase</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2025 NTIRENGANYA RUGWIZA BELDEN.</p>
+        </footer>
+    </main>
+
+    <script>
+        // ===== THEME SWITCHER =====
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        // ===== GREETING MESSAGE =====
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = '';
+            if (hour < 12) greeting = 'Good Morning!';
+            else if (hour < 18) greeting = 'Good Afternoon!';
+            else greeting = 'Good Evening!';
+            document.getElementById('greeting').textContent = greeting;
+        }
+        updateGreeting();
+
+        // ===== FORM VALIDATION =====
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            let isValid = true;
+
+            // Clear previous errors
+            document.getElementById('name-error').textContent = '';
+            document.getElementById('email-error').textContent = '';
+            document.getElementById('password-error').textContent = '';
+            document.getElementById('confirm-password-error').textContent = '';
+
+            // Validate name
+            if (!name) {
+                document.getElementById('name-error').textContent = 'Name is required';
+                document.getElementById('name').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('name').classList.remove('error');
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                document.getElementById('email-error').textContent = 'Email is required';
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('email-error').textContent = 'Please enter a valid email address';
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('email').classList.remove('error');
+            }
+
+            // Validate password
+            if (!password) {
+                document.getElementById('password-error').textContent = 'Password is required';
+                document.getElementById('password').classList.add('error');
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('password-error').textContent = 'Password must be at least 6 characters';
+                document.getElementById('password').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('password').classList.remove('error');
+            }
+
+            // Validate confirm password
+            if (!confirmPassword) {
+                document.getElementById('confirm-password-error').textContent = 'Please confirm your password';
+                document.getElementById('confirm-password').classList.add('error');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById('confirm-password-error').textContent = 'Passwords do not match';
+                document.getElementById('confirm-password').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('confirm-password').classList.remove('error');
+            }
+
+            return isValid;
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            if (validateForm()) {
+                const name = document.getElementById('name').value;
+                alert(`Welcome, ${name}! Your registration was successful.`);
+                document.getElementById('success-message').style.display = 'block';
+                document.querySelector('form').reset();
+                setTimeout(() => {
+                    document.getElementById('success-message').style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // ===== CALCULATOR =====
+        let calcDisplay = '0';
+        let calcPrevValue = null;
+        let calcOperation = null;
+        let calcNewNumber = true;
+
+        function updateCalcDisplay() {
+            document.getElementById('calc-display').textContent = calcDisplay;
+        }
+
+        function addNumber(num) {
+            if (calcNewNumber) {
+                calcDisplay = String(num);
+                calcNewNumber = false;
+            } else {
+                calcDisplay = calcDisplay === '0' ? String(num) : calcDisplay + num;
+            }
+            updateCalcDisplay();
+        }
+
+        function addDecimal() {
+            if (!calcDisplay.includes('.')) {
+                calcDisplay += '.';
+                calcNewNumber = false;
+                updateCalcDisplay();
+            }
+        }
+
+        function setOperation(op) {
+            const inputValue = parseFloat(calcDisplay);
+            if (calcPrevValue === null) {
+                calcPrevValue = inputValue;
+            } else if (calcOperation) {
+                const result = performCalculation(calcPrevValue, inputValue, calcOperation);
+                calcDisplay = String(result);
+                calcPrevValue = result;
+                updateCalcDisplay();
+            }
+            calcOperation = op;
+            calcNewNumber = true;
+        }
+
+        function performCalculation(prev, current, operation) {
+            switch (operation) {
+                case '+': return prev + current;
+                case '-': return prev - current;
+                case '*': return prev * current;
+                case '/': return current !== 0 ? prev / current : 0;
+                default: return current;
+            }
+        }
+
+        function calculate() {
+            const inputValue = parseFloat(calcDisplay);
+            if (calcPrevValue !== null && calcOperation) {
+                const result = performCalculation(calcPrevValue, inputValue, calcOperation);
+                calcDisplay = String(result);
+                calcPrevValue = null;
+                calcOperation = null;
+                calcNewNumber = true;
+                updateCalcDisplay();
+            }
+        }
+
+        function clearCalc() {
+            calcDisplay = '0';
+            calcPrevValue = null;
+            calcOperation = null;
+            calcNewNumber = true;
+            updateCalcDisplay();
+        }
+
+        // ===== IMAGE SLIDER =====
+        const sliderImages = [
+            'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=600&h=400&fit=croph=400https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=600&h=400&fit=cropfit=crop',
+            'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600https://images.unsplash.com/photo-1516321318423-f06f70504504?w=600&h=400&fit=croph=400https://images.unsplash.com/photo-1516321318423-f06f70504504?w=600&h=400&fit=cropfit=crop',
+            'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop'
+        ];
+        let currentImageIndex = 0;
+
+        function updateSlider() {
+            document.getElementById('slider-image').src = sliderImages[currentImageIndex];
+            document.getElementById('slide-counter').textContent = currentImageIndex + 1;
+            
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentImageIndex);
+            });
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % sliderImages.length;
+            updateSlider();
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + sliderImages.length) % sliderImages.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentImageIndex = index;
+            updateSlider();
+        }
+
+        // ===== INTERACTIVE FEATURES =====
+        function toggleContent() {
+            const content = document.getElementById('hidden-content');
+            const btn = event.target;
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                btn.textContent = 'Hide Content';
+            } else {
+                content.style.display = 'none';
+                btn.textContent = 'Show Content';
+            }
+        }
+
+        function changeButtonColor() {
+            const colors = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ec4899', '#eab308', '#4f46e5'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            event.target.style.background = randomColor;
+        }
+
+        function showAlert() {
+            alert('Hello! This is a pop-up message. Click OK to close.');
+        }
+
+        let counter = 0;
+        function increaseCounter() {
+            counter++;
+            document.getElementById('counter').textContent = counter;
+        }
+
+        function decreaseCounter() {
+            counter--;
+            document.getElementById('counter').textContent = counter;
+        }
+
+        function resetCounter() {
+            counter = 0;
+            document.getElementById('counter').textContent = counter;
+        }
+    </script>
+</body>
+</html>
